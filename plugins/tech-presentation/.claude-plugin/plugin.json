@@ -1,0 +1,8 @@
+{
+  "name": "tech-presentation",
+  "version": "0.1.0",
+  "description": "社内勉強会・LT 向けの技術発表を支援する(構成作り、pptx スライド生成、発表原稿と時間配分、既存資料のレビュー)",
+  "author": {
+    "name": "taqucinco"
+  }
+}
