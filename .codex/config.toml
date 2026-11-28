@@ -1,0 +1,11 @@
+# Project-scoped Codex settings.
+# Codex loads this file only after the project is trusted.
+
+[features]
+hooks = true
+
+[agents]
+enabled = true
+
+[plugins."sync-devin-codex@plugin-marketplace"]
+enabled = true
