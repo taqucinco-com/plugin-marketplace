@@ -14,8 +14,8 @@
 |---|---|
 | Python 3 と `python-pptx` | `deck.py` に必要。`uv` があれば `uv run --with python-pptx` で実行する。無ければ仮想環境に `pip install python-pptx`(どちらも初回はパッケージの取得に通信が要る) |
 | エージェントの実行 | Claude Code では `deck-builder` が作成する。エージェントを起動できない環境では、同じ会話で作成する |
-| ブリーフの保存先 | `~/.config/tech-presentation/briefs/`(リポジトリ外)。個人情報を含むのでコミットしない |
-| 傾向プロファイル | `~/.config/tech-presentation/profile.md`(リポジトリ外)。無ければ、過去資料のフォルダを聞いてスキルが作る。個人情報を含むのでコミットしない |
+| 傾向プロファイル | 作業ディレクトリの `.tech-presentation/profile.md`。無ければ、元のファイルの場所を最初に聞いてコピーする。元のファイルも無ければ、過去資料のフォルダを聞いて作る |
+| 作業ディレクトリへの書き込み | プロファイルのコピーとブリーフ(`.tech-presentation/briefs/`)を置く。個人情報を含むので、`.tech-presentation/.gitignore`(`*`)を作ってコミットを防ぐ |
 | LibreOffice(任意) | `soffice` があれば、見た目の確認に使う。無ければ見た目は未確認として報告する |
 | Google Drive と Google Slides の接続ツール(任意) | Drive のフォルダに Google スライドを直接作る場合に必要。ベース資料のコピーと、コピーの編集を行う(原本は編集しない)。無ければ pptx を作る。権限設定によっては、書き込みのたびに確認が出る |
 
