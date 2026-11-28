@@ -40,5 +40,6 @@ claude --plugin-dir ./plugins/tech-presentation
 
 ## 注意
 
+- connpass のイベントページは自動で取得しない(connpass はスクレイピングを禁止している)。日時や会場は、ページの本文を貼り付けて伝える。
 - 推定時間は日本語 1 分 300 文字の概算。本番前に声に出して計る。
 - 会社指定の pptx テンプレートには、`deck.py` は対応していない。
