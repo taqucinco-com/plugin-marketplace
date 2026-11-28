@@ -38,7 +38,7 @@ Devin は `marketplace.json` を読まず、プラグイン単位でインスト
 | [`pr-ui-evidence`](plugins/pr-ui-evidence/README.md) | PR の差分から影響する画面を推定し、before/after のスクリーンショットを撮って PR 説明文に載せる |
 | [`maestro-scenario-author`](plugins/maestro-scenario-author/README.md) | ユーザーと対話しながら Maestro の E2E シナリオ(flow YAML)を作成・検証する |
 | [`maestro-ci-setup`](plugins/maestro-ci-setup/README.md) | Maestro の E2E を GitHub Actions の Android エミュレータ / iOS シミュレータで実行する CI を整える |
-| [`tech-presentation`](plugins/tech-presentation/README.md) | 社内勉強会・LT 向けの技術発表を支援する(構成作り、pptx スライド生成、発表原稿と時間配分、既存資料のレビュー) |
+| [`tech-presentation`](plugins/tech-presentation/README.md) | 公開の勉強会・LT 向けの技術発表を支援する(事前の聞き取り、Google スライド / pptx の作成、発表原稿と時間配分、既存資料のレビュー) |
 
 ## Decision AI(任意)
 
