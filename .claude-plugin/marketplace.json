@@ -107,6 +107,18 @@
         "ci",
         "github-actions"
       ]
+    },
+    {
+      "name": "tech-presentation",
+      "source": "./plugins/tech-presentation",
+      "description": "公開の勉強会・LT 向けの技術発表を支援する(事前の聞き取り、Google スライド / pptx の作成、発表原稿と時間配分、既存資料のレビュー)",
+      "category": "productivity",
+      "tags": [
+        "presentation",
+        "slides",
+        "lt",
+        "pptx"
+      ]
     }
   ]
 }

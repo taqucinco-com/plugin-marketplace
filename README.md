@@ -16,6 +16,19 @@ codex plugin add sync-devin-codex@plugin-marketplace
 ```
 Codex 用の定義は `.agents/plugins/marketplace.json` と各プラグインの `.codex-plugin/plugin.json`。
 
+#### Codex プラグインとサブエージェント
+
+Codex プラグインが配布・登録できるのは、スキル、MCP サーバー、hooks などであり、Codex のカスタムエージェントは含まれない。`.codex-plugin/plugin.json` には `agents` フィールドがなく、Claude Code 用の `agents/*.md` も Codex のエージェント定義としては読み込まれない。Codex のカスタムエージェントは、利用するプロジェクトの `.codex/agents/*.toml` またはユーザーの `~/.codex/agents/*.toml` に別途定義する。プラグインのインストールだけで、この TOML を登録することはできない。構成の詳細は [OpenAI のプラグイン構成](https://developers.openai.com/ja-JP/plugins/build/plugins) を参照する。
+
+そのため、Claude Code のエージェントを含むプラグインを Codex でも完結して動かす場合は、次の構成にする。
+
+- エージェントの作業手順を Codex からも利用できるスキルとして `skills/` に置く
+- 呼び出し元のスキルから、Codex の汎用サブエージェントへ作業を委譲するよう明示する
+- サブエージェントには、使用するスキル、入力、完了条件、禁止事項、返してほしい結果を依頼文で渡す
+- サブエージェントを利用できない環境では、同じ会話でそのスキルを実行するフォールバックを用意する
+
+この方式は「プラグインが専用エージェントを登録する」のではなく、「プラグインのスキルが汎用サブエージェントを制御する」方式である。モデルや reasoning effort、機能制限まで固定した専用エージェントが必要な場合は、プラグインとは別に `.codex/agents/*.toml` のセットアップ手順を提供する。
+
 ### Devin
 各プラグインは `.devin-plugin/plugin.json`(`.claude-plugin/plugin.json` へのシンボリックリンク)を持つ。
 ```
@@ -38,6 +51,7 @@ Devin は `marketplace.json` を読まず、プラグイン単位でインスト
 | [`pr-ui-evidence`](plugins/pr-ui-evidence/README.md) | PR の差分から影響する画面を推定し、before/after のスクリーンショットを撮って PR 説明文に載せる |
 | [`maestro-scenario-author`](plugins/maestro-scenario-author/README.md) | ユーザーと対話しながら Maestro の E2E シナリオ(flow YAML)を作成・検証する |
 | [`maestro-ci-setup`](plugins/maestro-ci-setup/README.md) | Maestro の E2E を GitHub Actions の Android エミュレータ / iOS シミュレータで実行する CI を整える |
+| [`tech-presentation`](plugins/tech-presentation/README.md) | 公開の勉強会・LT 向けの技術発表を支援する(事前の聞き取り、Google スライド / pptx の作成、発表原稿と時間配分、既存資料のレビュー) |
 
 ## Decision AI(任意)
 
