@@ -53,6 +53,16 @@ def frac(x):
     return Fraction(str(x))
 
 
+def require_positive_source(sw, sh):
+    """元の座標系のサイズが正でなければ、伸縮できないので終了コード 4 で止める。"""
+    if sw <= 0 or sh <= 0:
+        print(
+            f"元の座標系のサイズが不正です: {fmt(sw)}x{fmt(sh)}（幅と高さは正の値が必要です）",
+            file=sys.stderr,
+        )
+        sys.exit(4)
+
+
 def walk_frames(node):
     """JSON 内の frame(x,y,width,height) を持つ dict を再帰的に列挙する。"""
     if isinstance(node, dict):
@@ -153,6 +163,7 @@ def main():
             if app is None:
                 sys.exit("--src を指定してください（Application の frame から全体サイズを検出できません）")
             sw, sh = frac(app["frame"]["width"]), frac(app["frame"]["height"])
+        require_positive_source(sw, sh)
         fx, fy = dw / sw, dh / sh
         for node in frames:
             f = node["frame"]
@@ -174,6 +185,7 @@ def main():
             if not m:
                 sys.exit("--src を指定してください（全体サイズを自動検出できません）")
             sw, sh = Fraction(m.group(1)), Fraction(m.group(2))
+        require_positive_source(sw, sh)
         fx, fy = dw / sw, dh / sh
 
         def sb(m):

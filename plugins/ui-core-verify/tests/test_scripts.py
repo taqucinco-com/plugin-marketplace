@@ -241,6 +241,32 @@ class ScaleStructure(TmpCase):
         r = run_scale(src, self.dir / "o.json", "--src", "1x1", "--dst", "2x2")
         self.assertEqual(r.returncode, 4)
 
+    def test_zero_application_frame_fails_with_exit_code_4(self):
+        # Application の frame が 0x0 でも ZeroDivisionError で落ちず、終了コード 4 で止まる
+        src = self.dir / "ax0.json"
+        src.write_text(
+            json.dumps({"type": "Application", "frame": {"x": 0, "y": 0, "width": 0, "height": 0}}),
+            encoding="utf-8",
+        )
+        r = run_scale(src, self.dir / "o.json", "--dst", "480x1040")
+        self.assertEqual(r.returncode, 4)
+        self.assertIn("元の座標系", r.stderr)
+        self.assertNotIn("ZeroDivisionError", r.stderr)
+
+    def test_zero_xml_source_size_fails_with_exit_code_4(self):
+        src = self.dir / "wd0.xml"
+        src.write_text('<n bounds="[0,0][0,0]"/>', encoding="utf-8")
+        r = run_scale(src, self.dir / "o.xml", "--dst", "480x1040")
+        self.assertEqual(r.returncode, 4)
+        self.assertNotIn("ZeroDivisionError", r.stderr)
+
+    def test_zero_figma_source_size_fails_with_exit_code_4(self):
+        src = self.dir / "f.yaml"
+        src.write_text("a:\n  dimensions:\n    width: 2\n    height: 2\n", encoding="utf-8")
+        r = run_scale(src, self.dir / "o.yaml", "--src", "0x0", "--dst", "480x1040")
+        self.assertEqual(r.returncode, 4)
+        self.assertNotIn("ZeroDivisionError", r.stderr)
+
     def test_invalid_size_is_rejected(self):
         src = self.dir / "e.json"
         src.write_text("[]", encoding="utf-8")
